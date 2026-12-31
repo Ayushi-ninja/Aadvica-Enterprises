@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-accent: #0057ff;
+  --color-accent-hover: #0044cc;
+  --color-accent-soft: #eef4ff;
+  --color-ink: #0a101d;
+  --color-ink-muted: #4b5563;
+  --color-line: #e5e9f0;
+  --color-surface: #f7f9fc;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #ffffff;
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #0057ff;
+    color: #ffffff;
+  }
+}
+
+.floating-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(10, 16, 29, 0.08);
+  box-shadow:
+    0 18px 45px -20px rgba(10, 16, 29, 0.14),
+    0 2px 6px -1px rgba(10, 16, 29, 0.04);
+}
+
+.floating-card-dark {
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.55);
+}
+
+.blueprint-lines {
+  background-image: linear-gradient(
+    to right,
+    rgba(10, 16, 29, 0.035) 1px,
+    transparent 1px
+  );
+  background-size: 160px 100%;
+}
+
+.placeholder-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74em;
+  letter-spacing: 0.02em;
+  color: #0057ff;
+  background-color: rgba(0, 87, 255, 0.07);
+  border: 1px dashed rgba(0, 87, 255, 0.35);
+  padding: 0.08rem 0.4rem;
+  border-radius: 0.3rem;
+  white-space: nowrap;
+}
