@@ -5,9 +5,10 @@ import { PlaceholderBadge } from "@/components/ui/PlaceholderBadge";
 import { shouldRenderCard } from "@/lib/placeholders";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions — Aadvica Enterprises",
+  title: "Terms & Conditions (Draft) — Aadvica Enterprises",
   description:
     "Website terms and conditions governing the use of Aadvica Enterprises information, service guides, and enquiry submissions.",
+  robots: { index: false, follow: false },
 };
 
 export default function TermsPage() {

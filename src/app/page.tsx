@@ -1,6 +1,6 @@
 import { HomeSectionDots } from "@/components/HomeSectionDots";
 import { ScrollChoreography } from "@/components/ScrollChoreography";
-import { PersistentCanvas } from "@/components/three/PersistentCanvas";
+import { LazyPersistentCanvas } from "@/components/three/LazyPersistentCanvas";
 import { OverviewSection } from "@/components/sections/OverviewSection";
 import { InteriorSection } from "@/components/sections/InteriorSection";
 import { ConstructionSection } from "@/components/sections/ConstructionSection";
@@ -20,7 +20,7 @@ export default function HomePage() {
       />
 
       {/* Single persistent transparent 3D canvas (z-10) */}
-      <PersistentCanvas />
+      <LazyPersistentCanvas />
 
       {/* Scroll-driven GSAP camera & layer choreography */}
       <ScrollChoreography />

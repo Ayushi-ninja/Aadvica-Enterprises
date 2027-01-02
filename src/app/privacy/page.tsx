@@ -5,9 +5,10 @@ import { PlaceholderBadge } from "@/components/ui/PlaceholderBadge";
 import { shouldRenderCard } from "@/lib/placeholders";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Aadvica Enterprises",
+  title: "Privacy Policy (Draft) — Aadvica Enterprises",
   description:
     "How Aadvica Enterprises collects, uses, and protects enquiry information submitted through this website.",
+  robots: { index: false, follow: false },
 };
 
 export default function PrivacyPage() {

@@ -6,10 +6,13 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { PlaceholderBadge } from "@/components/ui/PlaceholderBadge";
 import { shouldRenderCard } from "@/lib/placeholders";
 
+const hasPublishedPosts = BLOG_POSTS.some((post) => !post.isPlaceholder);
+
 export const metadata: Metadata = {
   title: "Blogs — Aadvica Enterprises",
   description:
     "Guides and articles on prefabricated structures, modular buildings, interior fit-outs, fabrication, and civil works.",
+  ...(hasPublishedPosts ? {} : { robots: { index: false, follow: false } }),
 };
 
 export default function BlogsPage() {

@@ -23,6 +23,9 @@ export async function generateMetadata({
   return {
     title: `${post.title} — Aadvica Enterprises`,
     description: post.excerpt,
+    ...(post.isPlaceholder
+      ? { robots: { index: false, follow: false } }
+      : {}),
   };
 }
 

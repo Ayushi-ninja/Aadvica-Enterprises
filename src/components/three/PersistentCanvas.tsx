@@ -47,6 +47,7 @@ function shouldUseStaticFallback(): boolean {
 export function PersistentCanvas() {
   const [mounted, setMounted] = useState(false);
   const [useStatic, setUseStatic] = useState(false);
+  const [isActive, setIsActive] = useState(true);
 
   useEffect(() => {
     setMounted(true);
@@ -61,10 +62,32 @@ export function PersistentCanvas() {
       sceneState.pointerY = (e.clientY / window.innerHeight) * 2 - 1;
     };
 
+    const updateActive = () => {
+      if (document.hidden) {
+        setIsActive(false);
+        return;
+      }
+      const projectsEl = document.getElementById("projects");
+      if (!projectsEl) {
+        setIsActive(true);
+        return;
+      }
+      const rect = projectsEl.getBoundingClientRect();
+      setIsActive(rect.bottom > 0);
+    };
+
+    updateActive();
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive, { passive: true });
+    document.addEventListener("visibilitychange", updateActive);
+
     return () => {
       mq.removeEventListener("change", onChange);
       window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+      document.removeEventListener("visibilitychange", updateActive);
     };
   }, []);
 
@@ -78,10 +101,13 @@ export function PersistentCanvas() {
       <div
         aria-hidden="true"
         style={{ pointerEvents: "none", touchAction: "pan-y" }}
-        className="fixed inset-0 z-10 pointer-events-none touch-pan-y"
+        className={`fixed inset-0 z-10 pointer-events-none touch-pan-y transition-opacity duration-300 motion-reduce:transition-none ${
+          isActive ? "opacity-100" : "opacity-0"
+        }`}
       >
         <Canvas
           shadows
+          frameloop={isActive ? "always" : "demand"}
           dpr={[1, 1.75]}
           style={{ pointerEvents: "none", touchAction: "pan-y" }}
           camera={{ position: [5.8, 4.1, 9.2], fov: 35, near: 0.1, far: 60 }}

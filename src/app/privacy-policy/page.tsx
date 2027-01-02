@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy — Aadvica Enterprises",
   description:
     "How Aadvica Enterprises collects, uses, and protects enquiry information submitted through this website.",
+  robots: { index: false, follow: false },
 };
 
 export default function PrivacyPolicyPage() {
