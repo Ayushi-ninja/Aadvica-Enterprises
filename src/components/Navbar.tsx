@@ -16,13 +16,57 @@ const NAV_ITEMS: { id: SectionId; href: string; label: string }[] = [
   { id: "projects", href: "#projects", label: "Projects" },
 ];
 
+const OBSERVED_SECTION_IDS: SectionId[] = [
+  "overview",
+  "interior",
+  "construction",
+  "delivery",
+  "projects",
+  "enquiry",
+];
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<SectionId>(sceneState.activeSection);
-  const isDark = active === "projects";
+  const isDark = active === "projects" || active === "enquiry";
 
   useEffect(() => {
-    return subscribeActiveSection((next) => setActive(next));
+    const unsubscribe = subscribeActiveSection((next) => setActive(next));
+
+    const applyHashSection = () => {
+      const hash = window.location.hash.replace("#", "") as SectionId;
+      if (OBSERVED_SECTION_IDS.includes(hash)) {
+        setActive(hash);
+      }
+    };
+    applyHashSection();
+    window.addEventListener("hashchange", applyHashSection);
+
+    // Works under both normal and reduced-motion modes, including direct links to #enquiry
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.id as SectionId;
+            if (OBSERVED_SECTION_IDS.includes(id)) {
+              setActive(id);
+            }
+          }
+        }
+      },
+      { rootMargin: "-40% 0px -40% 0px", threshold: 0 }
+    );
+
+    for (const id of OBSERVED_SECTION_IDS) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+
+    return () => {
+      unsubscribe();
+      window.removeEventListener("hashchange", applyHashSection);
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -81,7 +125,7 @@ export function Navbar() {
         {/* Right pill CTA */}
         <div className="hidden md:block">
           <a
-            href="#projects"
+            href="#enquiry"
             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
               isDark
                 ? "bg-white text-ink hover:bg-slate-200"
@@ -133,9 +177,13 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href="#projects"
+              href="#enquiry"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent"
+              className={`mt-2 inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${
+                isDark
+                  ? "bg-white text-ink hover:bg-slate-200"
+                  : "bg-ink text-white hover:bg-accent"
+              }`}
             >
               Request Quote
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

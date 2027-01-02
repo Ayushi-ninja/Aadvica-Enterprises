@@ -20,6 +20,7 @@ const OVERVIEW_POSE = {
   explode: 0,
   roofLift: 0,
   frontFade: 0,
+  deliveryProgress: 0,
   nightMode: 0,
 };
 
@@ -36,6 +37,7 @@ const INTERIOR_POSE = {
   explode: 0,
   roofLift: 0,
   frontFade: 0.85,
+  deliveryProgress: 0,
   nightMode: 0,
 };
 
@@ -190,6 +192,17 @@ export function ScrollChoreography() {
             }
           );
         }
+      }
+
+      // Keep navbar dark on #enquiry
+      if (document.querySelector("#enquiry")) {
+        ScrollTrigger.create({
+          trigger: "#enquiry",
+          start: "top 60%",
+          end: "bottom bottom",
+          onEnter: () => setActiveSection("enquiry"),
+          onEnterBack: () => setActiveSection("enquiry"),
+        });
       }
     });
 

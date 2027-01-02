@@ -3,7 +3,8 @@ export type SectionId =
   | "interior"
   | "construction"
   | "delivery"
-  | "projects";
+  | "projects"
+  | "enquiry";
 
 export interface SceneState {
   scrollProgress: number;

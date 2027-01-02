@@ -56,7 +56,7 @@ export function OverviewSection() {
             predictable timelines and clean site installation.
           </p>
           <a
-            href="#construction"
+            href="#interior"
             className="mt-5 inline-flex items-center gap-3 text-xs font-semibold text-ink transition-colors hover:text-accent sm:text-sm"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-white shadow-sm">

@@ -6,6 +6,8 @@ import { InteriorSection } from "@/components/sections/InteriorSection";
 import { ConstructionSection } from "@/components/sections/ConstructionSection";
 import { DeliverySection } from "@/components/sections/DeliverySection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { EnquiryForm } from "@/components/EnquiryForm";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export default function HomePage() {
   return (
@@ -33,7 +35,10 @@ export default function HomePage() {
         <ConstructionSection />
         <DeliverySection />
         <ProjectsSection />
+        <EnquiryForm />
       </main>
+
+      <WhatsAppButton />
     </div>
   );
 }
