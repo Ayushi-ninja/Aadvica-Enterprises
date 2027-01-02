@@ -24,10 +24,21 @@ export default function TermsPage() {
           <h1 className="mt-3 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-bold leading-[0.96] tracking-[-0.04em] text-ink">
             Terms &amp; Conditions
           </h1>
-          <p className="mt-3 text-sm text-ink-muted">
-            Effective date: 2027{" "}
-            {showPlaceholders && <PlaceholderBadge label="PLACEHOLDER: EXACT_DATE" />}
-          </p>
+          <div
+            role="note"
+            className="mt-5 rounded-2xl border border-dashed border-accent/45 bg-accent-soft px-4 py-3 text-xs font-medium text-ink sm:text-sm"
+          >
+            <strong>Draft for owner review:</strong> Please review and have
+            qualified legal counsel approve these Terms &amp; Conditions before
+            launch.
+            {showPlaceholders && (
+              <>
+                {" "}
+                Effective date:{" "}
+                <PlaceholderBadge label="PLACEHOLDER: EXACT_DATE" />
+              </>
+            )}
+          </div>
 
           <div className="floating-card mt-8 space-y-6 rounded-3xl p-6 text-sm leading-relaxed text-ink-muted sm:p-8 sm:text-base">
             <section>

@@ -110,7 +110,7 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-1.5 text-sm">
             <li>
               <Link
-                href="/privacy-policy"
+                href="/privacy"
                 className="text-ink-muted transition-colors hover:text-accent"
               >
                 Privacy Policy
@@ -131,7 +131,7 @@ export function SiteFooter() {
       <div className="mx-auto mt-10 flex max-w-7xl flex-col items-start justify-between gap-3 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
         <p>© 2027 Aadvica Enterprises</p>
         <div className="flex flex-wrap items-center gap-4">
-          <Link href="/privacy-policy" className="hover:text-accent">
+          <Link href="/privacy" className="hover:text-accent">
             Privacy Policy
           </Link>
           <Link href="/terms" className="hover:text-accent">

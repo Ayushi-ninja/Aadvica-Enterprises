@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { BLOG_POSTS } from "@/data/blogs";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PlaceholderBadge } from "@/components/ui/PlaceholderBadge";
 import { shouldRenderCard } from "@/lib/placeholders";
@@ -11,14 +12,10 @@ export const metadata: Metadata = {
     "Guides and articles on prefabricated structures, modular buildings, interior fit-outs, fabrication, and civil works.",
 };
 
-const BLOG_SLOTS = [
-  { id: 1, badge: "POST_01", topic: "PREFABRICATED" },
-  { id: 2, badge: "POST_02", topic: "INTERIORS" },
-  { id: 3, badge: "POST_03", topic: "FABRICATION" },
-];
-
 export default function BlogsPage() {
-  const showPlaceholders = shouldRenderCard(false);
+  const visiblePosts = BLOG_POSTS.filter((post) =>
+    shouldRenderCard(!post.isPlaceholder)
+  );
 
   return (
     <div className="flex min-h-svh flex-col bg-white blueprint-lines">
@@ -38,21 +35,45 @@ export default function BlogsPage() {
             materials, and coordinating metal, glass, and civil work.
           </p>
 
-          {showPlaceholders ? (
+          {visiblePosts.length > 0 ? (
             <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
-              {BLOG_SLOTS.map((post) => (
+              {visiblePosts.map((post) => (
                 <article
-                  key={post.id}
-                  className="floating-card rounded-3xl border-dashed border-accent/30 p-6"
+                  key={post.slug}
+                  className="floating-card flex flex-col justify-between rounded-3xl p-6"
                 >
-                  <PlaceholderBadge label={post.topic} />
-                  <h2 className="mt-4 font-display text-lg font-bold text-ink">
-                    <PlaceholderBadge label={post.badge} />
-                  </h2>
-                  <p className="mt-2 text-xs text-ink-muted">
-                    Draft article slot — visible only when{" "}
-                    <code>NEXT_PUBLIC_SHOW_PLACEHOLDERS=true</code>.
-                  </p>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
+                        {post.topic}
+                      </span>
+                      {post.isPlaceholder && (
+                        <PlaceholderBadge label="PLACEHOLDER POST" />
+                      )}
+                    </div>
+
+                    <h2 className="mt-4 font-display text-lg font-bold tracking-tight text-ink">
+                      <Link
+                        href={`/blogs/${post.slug}`}
+                        className="hover:text-accent"
+                      >
+                        {post.title}
+                      </Link>
+                    </h2>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                      {post.excerpt}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 border-t border-line pt-4">
+                    <Link
+                      href={`/blogs/${post.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
+                    >
+                      Read article
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </article>
               ))}
             </div>
@@ -64,13 +85,13 @@ export default function BlogsPage() {
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                 Check back soon for practical guides on modular construction,
                 interiors, and site planning. In the meantime, explore our
-                services or send an enquiry.
+                services or request a quote.
               </p>
               <Link
-                href="/services"
+                href="/contact"
                 className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent-hover"
               >
-                Browse services
+                Request Quote
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
