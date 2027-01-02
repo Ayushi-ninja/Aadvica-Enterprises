@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { SERVICE_CATEGORIES } from "@/data/services";
 import {
   getSupabaseBrowserClient,
   isSupabaseConfigured,
@@ -12,13 +13,6 @@ const PHONE_RE = /^[+\d\s\-()]{7,20}$/;
 const MIN_FILL_MS = 2500;
 const COOLDOWN_MS = 30000;
 const LAST_SUBMIT_KEY = "aadvica_enquiry_last_submit";
-
-const STRUCTURE_OPTIONS = [
-  { value: "industrial_peb", label: "Industrial / PEB Shed" },
-  { value: "warehouse", label: "Warehouse / Logistics" },
-  { value: "modular_office", label: "Modular Site Office" },
-  { value: "custom_prefab", label: "Custom Prefab Structure" },
-] as const;
 
 type FieldKey = "name" | "email" | "phone" | "message";
 type FieldErrors = Partial<Record<FieldKey, string>>;
@@ -39,7 +33,7 @@ export function EnquiryForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [structureType, setStructureType] = useState<string>("industrial_peb");
+  const [structureType, setStructureType] = useState<string>("prefabricated");
   const [message, setMessage] = useState("");
   // Honeypot field: must remain empty for genuine submissions
   const [website, setWebsite] = useState("");
@@ -187,7 +181,7 @@ export function EnquiryForm() {
     setEmail("");
     setPhone("");
     setMessage("");
-    setStructureType("industrial_peb");
+    setStructureType("prefabricated");
     setStatus({
       type: "success",
       message: "Enquiry saved. Our team will get back to you soon.",
@@ -364,7 +358,7 @@ export function EnquiryForm() {
                   htmlFor="enquiry-type"
                   className="block text-xs font-semibold uppercase tracking-wider text-slate-200"
                 >
-                  Structure Type
+                  Service
                 </label>
                 <select
                   id="enquiry-type"
@@ -373,11 +367,28 @@ export function EnquiryForm() {
                   onChange={(e) => setStructureType(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-white/15 bg-slate-950/70 px-4 py-3 text-sm text-white focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
                 >
-                  {STRUCTURE_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
+                  {SERVICE_CATEGORIES.map((category) =>
+                    category.items.length > 0 ? (
+                      <optgroup
+                        key={category.slug}
+                        label={category.shortName}
+                        className="bg-slate-950 text-slate-300"
+                      >
+                        <option value={category.slug}>
+                          All {category.shortName}
+                        </option>
+                        {category.items.map((item) => (
+                          <option key={item.slug} value={item.slug}>
+                            {item.name}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ) : (
+                      <option key={category.slug} value={category.slug}>
+                        {category.name}
+                      </option>
+                    )
+                  )}
                 </select>
               </div>
             </div>

@@ -1,3 +1,6 @@
+export const SHOW_PLACEHOLDERS =
+  process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true";
+
 export const IS_DEV = process.env.NODE_ENV !== "production";
 
 export function isPlaceholderValue(value: string | null | undefined): boolean {
@@ -6,10 +9,11 @@ export function isPlaceholderValue(value: string | null | undefined): boolean {
 }
 
 /**
- * Unfilled [PLACEHOLDER] cards for clients, projects, and certifications
- * are shown in development only and hidden automatically in production builds.
+ * Unfilled [PLACEHOLDER] cards for clients, projects, blogs, and certifications
+ * are shown only when NEXT_PUBLIC_SHOW_PLACEHOLDERS=true.
+ * Verified real items are always shown.
  */
 export function shouldRenderCard(hasVerifiedData: boolean): boolean {
   if (hasVerifiedData) return true;
-  return IS_DEV;
+  return SHOW_PLACEHOLDERS;
 }

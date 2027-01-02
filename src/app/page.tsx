@@ -1,4 +1,4 @@
-import { Navbar } from "@/components/Navbar";
+import { HomeSectionDots } from "@/components/HomeSectionDots";
 import { ScrollChoreography } from "@/components/ScrollChoreography";
 import { PersistentCanvas } from "@/components/three/PersistentCanvas";
 import { OverviewSection } from "@/components/sections/OverviewSection";
@@ -6,8 +6,7 @@ import { InteriorSection } from "@/components/sections/InteriorSection";
 import { ConstructionSection } from "@/components/sections/ConstructionSection";
 import { DeliverySection } from "@/components/sections/DeliverySection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { EnquiryForm } from "@/components/EnquiryForm";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function HomePage() {
   return (
@@ -25,8 +24,8 @@ export default function HomePage() {
       {/* Scroll-driven GSAP camera & layer choreography */}
       <ScrollChoreography />
 
-      {/* Persistent floating navigation (z-50) */}
-      <Navbar />
+      {/* Home-only floating section dots */}
+      <HomeSectionDots />
 
       {/* Semantic HTML foreground/background layers (no z-index on main so Overview's z-5 / z-20 split interleaves cleanly with z-10 Canvas) */}
       <main className="w-full">
@@ -35,10 +34,9 @@ export default function HomePage() {
         <ConstructionSection />
         <DeliverySection />
         <ProjectsSection />
-        <EnquiryForm />
       </main>
 
-      <WhatsAppButton />
+      <SiteFooter />
     </div>
   );
 }
