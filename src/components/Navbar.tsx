@@ -179,7 +179,7 @@ export function Navbar() {
             A
           </span>
           <span className="whitespace-nowrap font-display text-sm font-bold tracking-tight sm:text-base">
-            Aadvica <span className="text-accent">Enterprises</span>
+            Aadvica <span className={isDark ? "text-amber-400" : "text-accent"}>Enterprises</span>
           </span>
         </Link>
 

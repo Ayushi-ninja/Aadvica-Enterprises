@@ -6,6 +6,7 @@ import { InteriorSection } from "@/components/sections/InteriorSection";
 import { ConstructionSection } from "@/components/sections/ConstructionSection";
 import { DeliverySection } from "@/components/sections/DeliverySection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { HomeRichSections } from "@/components/HomeRichSections";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export default function HomePage() {
@@ -35,6 +36,8 @@ export default function HomePage() {
         <DeliverySection />
         <ProjectsSection />
       </main>
+
+      <HomeRichSections />
 
       <SiteFooter />
     </div>

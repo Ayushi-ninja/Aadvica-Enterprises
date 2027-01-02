@@ -2,7 +2,10 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Image as ImageIcon } from "lucide-react";
 import type { ResolvedServiceContent } from "@/data/services";
 import { SiteFooter } from "@/components/SiteFooter";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { QuoteBanner } from "@/components/QuoteBanner";
 import { PlaceholderBadge } from "@/components/ui/PlaceholderBadge";
+import { SERVICE_CATEGORIES } from "@/data/services";
 import { shouldRenderCard } from "@/lib/placeholders";
 
 interface ServiceDetailViewProps {
@@ -13,11 +16,23 @@ export function ServiceDetailView({ content }: ServiceDetailViewProps) {
   const showPlaceholders = shouldRenderCard(false);
 
   return (
-    <div className="flex min-h-svh flex-col bg-white blueprint-lines">
-      <main className="flex-1 px-4 pb-20 pt-28 sm:px-8 sm:pt-32">
+    <div className="flex min-h-svh flex-col bg-white">
+      {/* 1. HERO with breadcrumbs */}
+      <PageHeroBanner
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Services", href: "/services" },
+          { label: content.title },
+        ]}
+        eyebrow={content.eyebrow}
+        title={content.title}
+        description={content.tagline}
+        artVariant="prefabricated"
+      />
+
+      <main className="flex-1 px-4 pb-20 pt-12 sm:px-8 sm:pt-16">
         <div className="mx-auto max-w-7xl">
-          {/* 1. HERO */}
-          <header className="max-w-3xl">
+          <div className="mb-8">
             <Link
               href={content.backHref}
               className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink-muted hover:text-accent"
@@ -25,33 +40,7 @@ export function ServiceDetailView({ content }: ServiceDetailViewProps) {
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               {content.backLabel}
             </Link>
-
-            <p className="mt-5 font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-              {content.eyebrow}
-            </p>
-            <h1 className="mt-2 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-ink">
-              {content.title}
-            </h1>
-            <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
-              {content.tagline}
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
-              >
-                Request Quote
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
-              >
-                Browse All Services
-              </Link>
-            </div>
-          </header>
+          </div>
 
           {/* 2. OVERVIEW */}
           <section
@@ -246,35 +235,38 @@ export function ServiceDetailView({ content }: ServiceDetailViewProps) {
             </div>
           </section>
 
-          {/* 7. QUOTE CTA */}
-          <section
-            aria-labelledby="quote-cta-heading"
-            className="mt-16 rounded-3xl bg-ink p-8 text-white sm:p-10"
-          >
-            <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-              <div className="max-w-xl">
-                <h2
-                  id="quote-cta-heading"
-                  className="font-display text-2xl font-bold tracking-tight sm:text-3xl"
+          {/* Related services */}
+          <section aria-labelledby="related-services-heading" className="mt-16">
+            <h2
+              id="related-services-heading"
+              className="font-mono text-xs font-semibold uppercase tracking-widest text-accent"
+            >
+              Related Services
+            </h2>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {SERVICE_CATEGORIES.map((cat) => (
+                <Link
+                  key={cat.slug}
+                  href={`/services/${cat.slug}`}
+                  className="floating-card rounded-2xl p-5 transition-colors hover:border-amber-400"
                 >
-                  Ready to plan {content.title.toLowerCase()}?
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  Share your site location and rough dimensions to get a
-                  practical project estimate from Aadvica Enterprises.
-                </p>
-              </div>
-              <Link
-                href="/contact"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
-              >
-                Request Quote
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+                  <h3 className="font-display text-base font-bold text-ink">
+                    {cat.name}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                    {cat.description}
+                  </p>
+                </Link>
+              ))}
             </div>
           </section>
         </div>
       </main>
+
+      <QuoteBanner
+        heading={`Ready to plan ${content.title.toLowerCase()}?`}
+        description="Share your site location and rough dimensions to get a practical project estimate from Aadvica Enterprises."
+      />
       <SiteFooter />
     </div>
   );

@@ -20,6 +20,7 @@ const HOME_SECTIONS: { id: SectionId; label: string }[] = [
  */
 export function HomeSectionDots() {
   const [active, setActive] = useState<SectionId>(sceneState.activeSection);
+  const [visible, setVisible] = useState(true);
   const isDark = active === "projects" || active === "enquiry";
 
   useEffect(() => {
@@ -44,16 +45,31 @@ export function HomeSectionDots() {
       if (el) observer.observe(el);
     }
 
+    const handleScroll = () => {
+      const projectsEl = document.getElementById("projects");
+      if (!projectsEl) return;
+      const rect = projectsEl.getBoundingClientRect();
+      setVisible(rect.bottom > window.innerHeight * 0.25);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+
     return () => {
       unsubscribe();
       observer.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
     };
   }, []);
+
+  if (!visible) return null;
 
   return (
     <nav
       aria-label="Home sections"
-      className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-2 lg:flex"
+      className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-2 transition-opacity duration-200 motion-reduce:transition-none lg:flex"
     >
       {HOME_SECTIONS.map((section) => {
         const isCurrent = active === section.id;

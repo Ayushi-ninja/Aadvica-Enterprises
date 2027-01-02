@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { QuoteBanner } from "@/components/QuoteBanner";
+import { IllustrativeArt } from "@/components/IllustrativeArt";
 import { PlaceholderBadge } from "@/components/ui/PlaceholderBadge";
+import { SERVICE_CATEGORIES } from "@/data/services";
 import { shouldRenderCard } from "@/lib/placeholders";
 
 export const metadata: Metadata = {
@@ -33,69 +37,112 @@ export default function AboutPage() {
   const showPlaceholders = shouldRenderCard(false);
 
   return (
-    <div className="flex min-h-svh flex-col bg-white blueprint-lines">
-      <main className="flex-1 px-4 pb-20 pt-28 sm:px-8 sm:pt-32">
-        <div className="mx-auto max-w-7xl">
-          <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-ink-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            About Us
-          </p>
-          <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.75rem)] font-bold leading-[0.95] tracking-[-0.04em] text-ink">
-            Built with clarity,
-            <br />
-            <span className="text-accent">delivered with care.</span>
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            Aadvica Enterprises brings prefabricated structures, interiors,
-            metal and glass fabrication, and civil construction together under a
-            single, accountable execution workflow.
-          </p>
+    <div className="flex min-h-svh flex-col bg-white">
+      <PageHeroBanner
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "About Us" },
+        ]}
+        eyebrow="About Us"
+        title="Built with clarity, delivered with care."
+        description="Aadvica Enterprises brings prefabricated structures, interiors, metal and glass fabrication, and civil construction together under a single, accountable execution workflow."
+        artVariant="prefabricated"
+      />
 
-          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {PILLARS.map((pillar) => (
-              <article
-                key={pillar.title}
-                className="floating-card rounded-3xl p-6 sm:p-7"
+      <main className="flex-1">
+        {/* Alternating image & text section */}
+        <section className="bg-white py-16 px-4 sm:px-8">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2">
+            <div className="overflow-hidden rounded-2xl border border-slate-200">
+              <IllustrativeArt variant="civil" className="h-64 w-full sm:h-72" />
+            </div>
+            <div>
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600">
+                Our Approach
+              </p>
+              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                Coordinated planning from foundation to finish
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+                Rather than splitting structural work, interiors, and facade fabrication across disconnected vendors, every scope is mapped into one clear sequence before fabrication begins.
+              </p>
+              <Link
+                href="/services"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 hover:underline"
               >
-                <h2 className="font-display text-xl font-bold tracking-tight text-ink">
-                  {pillar.title}
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                  {pillar.description}
-                </p>
-              </article>
-            ))}
+                Explore our services
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
+        </section>
 
-          {showPlaceholders && (
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {[
-                { label: "Years of experience", badge: "PLACEHOLDER: YEARS" },
-                { label: "Projects completed", badge: "PLACEHOLDER: COUNT" },
-                { label: "Service regions", badge: "PLACEHOLDER: REGIONS" },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="floating-card rounded-2xl border-dashed border-accent/30 p-5"
+        {/* Pillars (Light Grey) */}
+        <section className="bg-slate-50 py-16 px-4 sm:px-8">
+          <div className="mx-auto max-w-7xl">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {PILLARS.map((pillar) => (
+                <article
+                  key={pillar.title}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7"
                 >
-                  <PlaceholderBadge label={stat.badge} />
-                  <p className="mt-2 text-xs text-ink-muted">{stat.label}</p>
-                </div>
+                  <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+                    {pillar.title}
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                    {pillar.description}
+                  </p>
+                </article>
               ))}
             </div>
-          )}
 
-          <div className="mt-12">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white hover:bg-accent-hover"
-            >
-              Start a conversation
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            {showPlaceholders && (
+              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {[
+                  { label: "Years of experience", badge: "PLACEHOLDER: YEARS" },
+                  { label: "Projects completed", badge: "PLACEHOLDER: COUNT" },
+                  { label: "Service regions", badge: "PLACEHOLDER: REGIONS" },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-2xl border border-dashed border-accent/30 bg-white p-5"
+                  >
+                    <PlaceholderBadge label={stat.badge} />
+                    <p className="mt-2 text-xs text-ink-muted">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
-        </div>
+        </section>
+
+        {/* Related services */}
+        <section className="bg-white py-16 px-4 sm:px-8">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600">
+              Related Services
+            </h2>
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {SERVICE_CATEGORIES.map((cat) => (
+                <Link
+                  key={cat.slug}
+                  href={`/services/${cat.slug}`}
+                  className="rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-amber-400"
+                >
+                  <h3 className="font-display text-base font-semibold text-ink">
+                    {cat.name}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                    {cat.description}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
+
+      <QuoteBanner />
       <SiteFooter />
     </div>
   );
